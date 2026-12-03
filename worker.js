@@ -724,7 +724,7 @@ function renderLeadRows(leads = []) {
         whatsappNumber
           ? `
             <a
-              href="https://wa.me/${whatsappNumber}"
+              href="https://wa.me/${whatsappNumber}?text=%D9%87%D9%84%D8%A7%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A%20%D9%85%D8%B9%20VIOLETA%20SPACE"
               style="color:#0f766e;text-decoration:none"
             >
               ${escapeHtml(lead.mobile)}
