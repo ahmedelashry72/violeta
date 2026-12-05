@@ -1436,7 +1436,7 @@ function buildSummary() {
       ? ` — ${formData.commercialType}`
       : '';
 
-  return `طلب مشروع جديد — VIOLETA
+  return `هلا، أبغى أبدأ مشروعي مع VIOLETA SPACE\n\nطلب مشروع جديد — VIOLETA
 
 الاسم: ${formData.name}
 رقم التواصل: ${formData.phone}
