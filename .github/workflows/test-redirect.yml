@@ -44,14 +44,16 @@ jobs:
         run: wrangler d1 execute violeta-leads-local-test --local -c wrangler.localtest.json --file tests/test-schema.sql
 
       - name: Start Worker locally (workerd)
+        timeout-minutes: 4
         run: |
-          wrangler dev -c wrangler.localtest.json --local --ip 127.0.0.1 --port 8787 > dev.log 2>&1 &
+          nohup wrangler dev -c wrangler.localtest.json --local --ip 127.0.0.1 --port 8787 --show-interactive-dev-session=false < /dev/null > dev.log 2>&1 &
           for i in $(seq 1 60); do
-            curl -s -o /dev/null http://127.0.0.1:8787/ && break
+            if curl -s -m 5 -o /dev/null http://127.0.0.1:8787/; then echo "Worker is up"; break; fi
             sleep 2
           done
 
       - name: Run tests
+        timeout-minutes: 3
         run: node tests/redirect-test.mjs
 
       - name: Check test records in the LOCAL test database
