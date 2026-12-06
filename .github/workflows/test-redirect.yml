@@ -38,15 +38,16 @@ jobs:
           echo "$RUNNER_TEMP/tools/node_modules/.bin" >> "$GITHUB_PATH"
 
       - name: Build local test config (checks run_worker_first)
+        # Test files and logs are kept outside the site folder, so the local server does not reload in a loop
         run: node tests/make-local-config.mjs
 
       - name: Create local test database
-        run: wrangler d1 execute violeta-leads-local-test --local -c wrangler.localtest.json --file tests/test-schema.sql
+        run: wrangler d1 execute violeta-leads-local-test --local --persist-to "$RUNNER_TEMP/state" -c wrangler.localtest.json --file tests/test-schema.sql
 
       - name: Start Worker locally (workerd)
         timeout-minutes: 4
         run: |
-          nohup wrangler dev -c wrangler.localtest.json --local --ip 127.0.0.1 --port 8787 --show-interactive-dev-session=false < /dev/null > dev.log 2>&1 &
+          nohup wrangler dev -c wrangler.localtest.json --local --persist-to "$RUNNER_TEMP/state" --ip 127.0.0.1 --port 8787 --show-interactive-dev-session=false < /dev/null > "$RUNNER_TEMP/dev.log" 2>&1 &
           for i in $(seq 1 60); do
             if curl -s -m 5 -o /dev/null http://127.0.0.1:8787/; then echo "Worker is up"; break; fi
             sleep 2
@@ -58,11 +59,11 @@ jobs:
 
       - name: Check test records in the LOCAL test database
         run: |
-          wrangler d1 execute violeta-leads-local-test --local -c wrangler.localtest.json --json \
-            --command "SELECT (SELECT COUNT(*) FROM leads WHERE lead_source='local-test') AS leads, (SELECT COUNT(*) FROM analytics_events WHERE session_id='local-test-session') AS events" > counts.json
-          cat counts.json
-          node -e 'const r=JSON.parse(require("fs").readFileSync("counts.json","utf8"))[0].results[0]; const ok=r.leads===1&&r.events===1; console.log((ok?"PASS":"FAIL")+" | test lead and event stored in local test DB | leads="+r.leads+" events="+r.events); process.exit(ok?0:1)'
+          wrangler d1 execute violeta-leads-local-test --local --persist-to "$RUNNER_TEMP/state" -c wrangler.localtest.json --json \
+            --command "SELECT (SELECT COUNT(*) FROM leads WHERE lead_source='local-test') AS leads, (SELECT COUNT(*) FROM analytics_events WHERE session_id='local-test-session') AS events" > "$RUNNER_TEMP/counts.json"
+          cat "$RUNNER_TEMP/counts.json"
+          node -e 'const r=JSON.parse(require("fs").readFileSync(process.env.RUNNER_TEMP+"/counts.json","utf8"))[0].results[0]; const ok=r.leads===1&&r.events===1; console.log((ok?"PASS":"FAIL")+" | test lead and event stored in local test DB | leads="+r.leads+" events="+r.events); process.exit(ok?0:1)'
 
       - name: Worker log
         if: always()
-        run: cat dev.log || true
+        run: cat "$RUNNER_TEMP/dev.log" || true
