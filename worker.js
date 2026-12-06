@@ -1055,8 +1055,22 @@ export default {
     }
 
     // ==================================================
-    // Serve website assets
+    // Website pages
+    // The official website is violetaksa.com (hosted on Netlify).
+    // Any page opened on this Worker's own address (workers.dev)
+    // is sent permanently (301) to the same page on violetaksa.com,
+    // so Google sees one single copy of the site.
+    // The two API routes above are NOT affected.
     // ==================================================
+
+    const OFFICIAL_HOSTS = ["violetaksa.com", "www.violetaksa.com"];
+
+    if (!OFFICIAL_HOSTS.includes(url.hostname)) {
+      return Response.redirect(
+        `https://violetaksa.com${url.pathname}${url.search}`,
+        301
+      );
+    }
 
     return env.ASSETS.fetch(request);
   },
