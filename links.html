@@ -15,40 +15,54 @@
 <meta property="og:image" content="https://violetaksa.com/assets/violeta-logo.png">
 <link rel="icon" href="/assets/violeta-logo.png">
 <style>
-:root{--green:#103F3C;--green2:#1A453C;--gold:#C6A15B;--cream:#F5F1E8;--ink:#20332F;--muted:#6C7974;--line:#E7E1D5}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -12%,#2D6258 0,#103F3C 48%,#092E2B 100%);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
-a{color:inherit}
-.shell{width:min(100% - 30px,590px);margin:0 auto;padding:38px 0 28px}
-.card{background:var(--cream);border:1px solid rgba(198,161,91,.72);border-radius:26px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.25)}
-.top{padding:34px 28px 26px;text-align:center;background:linear-gradient(155deg,#fffdf8 0,#F5F1E8 100%);position:relative}
-.top:before,.top:after{content:"";position:absolute;width:110px;height:110px;border:1px solid rgba(198,161,91,.3);border-radius:50%}
-.top:before{top:-68px;right:-50px}.top:after{bottom:-75px;left:-48px}
-.logo{width:108px;height:108px;object-fit:contain;display:block;margin:0 auto 12px}
-.kicker{font-size:10px;letter-spacing:.2em;color:#92733B;font-weight:700}
-h1{font-size:clamp(29px,7vw,40px);line-height:1.25;color:var(--green);margin:13px 0 8px;font-weight:800}
-.intro{font-size:15px;line-height:1.95;color:#52645E;margin:0 auto;max-width:430px}
-.intro b{color:var(--green)}
-.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
-.pill{border:1px solid #D8C9A9;border-radius:999px;padding:7px 11px;color:#5D674F;font-size:11px;background:#fffdf8}
-.content{padding:24px 24px 28px}
-.cta{display:flex;align-items:center;justify-content:center;gap:11px;text-decoration:none;text-align:center;border-radius:14px;padding:17px 18px;margin:10px 0;font-weight:800;font-size:15px;transition:transform .18s ease,box-shadow .18s ease}
-.cta:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(16,63,60,.13)}
-.primary{background:var(--green);color:white;border:1px solid var(--green);box-shadow:0 8px 20px rgba(16,63,60,.17)}
-.secondary{background:#fffdf8;color:var(--green);border:1px solid #DCD2BE}
-.gold{color:#8B6A2E;border-color:#D6BD8D}
-.cta small{display:block;font-size:11px;font-weight:400;opacity:.78;margin-top:4px}
-.arrow{font-size:20px;color:var(--gold);flex:none}
-.section{margin-top:27px}
-.section h2{font-size:11px;letter-spacing:.16em;color:#92733B;margin:0 0 11px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.socials{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.social{background:#fffdf8;border:1px solid var(--line);border-radius:12px;text-decoration:none;text-align:center;padding:13px 6px;font-size:13px;font-weight:700;color:var(--green)}
-.social span{display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:4px}
-.note{text-align:center;color:var(--muted);font-size:11px;line-height:1.8;margin:23px 0 0}
-.footer{text-align:center;color:#E9E1CF;font-size:11px;line-height:1.8;padding:17px 8px 0}
-.footer a{color:#E5CA8F;text-decoration:none}
-@media(max-width:420px){.shell{padding-top:18px}.top{padding:28px 19px 22px}.content{padding:20px 16px 23px}.logo{width:94px;height:94px}.socials{gap:7px}.social{font-size:12px}}
+@font-face{font-family:Tajawal;font-weight:400;font-display:swap;src:url(/assets/fonts/tajawal-400.ttf) format("truetype")}
+@font-face{font-family:Tajawal;font-weight:500;font-display:swap;src:url(/assets/fonts/tajawal-500.ttf) format("truetype")}
+@font-face{font-family:Tajawal;font-weight:700;font-display:swap;src:url(/assets/fonts/tajawal-700.ttf) format("truetype")}
+@font-face{font-family:Tajawal;font-weight:800;font-display:swap;src:url(/assets/fonts/tajawal-800.ttf) format("truetype")}
+@font-face{font-family:Manrope;font-weight:600;font-display:swap;src:url(/assets/fonts/manrope-600.ttf) format("truetype")}
+@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(/assets/fonts/manrope-700.ttf) format("truetype")}
+:root{--green:#103F3C;--green2:#0B2F2C;--gold:#C6A15B;--gold2:#E2C68E;--goldtx:#8E6C2E;--cream:#F7F3ED;--ivory:#FFFDF8;--ink:#1D302C;--muted:#66756F;--line:#E6DDCB}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Tajawal,Tahoma,sans-serif;background:repeating-linear-gradient(90deg,rgba(0,0,0,.09) 0 2px,transparent 2px 16px),radial-gradient(ellipse at 50% -10%,#2A5D53 0,#103F3C 45%,#08292A 100%)}
+html{background:#08292A}
+a{color:inherit;text-decoration:none}
+.shell{width:min(100% - 28px,560px);margin:0 auto;padding:34px 0 26px}
+.card{background:var(--cream);border:1px solid rgba(198,161,91,.75);border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.32)}
+.top{position:relative;text-align:center;padding:34px 26px 28px;background:linear-gradient(160deg,#134A44 0,#103F3C 55%,#0B2F2C 100%);color:#F7F3ED;overflow:hidden}
+.top:before{content:"";position:absolute;inset:auto -60px -120px auto;width:260px;height:260px;border:1px solid rgba(198,161,91,.25);border-radius:50%}
+.top:after{content:"";position:absolute;inset:-110px auto auto -70px;width:230px;height:230px;border:1px solid rgba(198,161,91,.18);border-radius:50%}
+.logo{position:relative;z-index:1;width:116px;height:116px;margin:0 auto 14px;border-radius:50%;padding:6px;background:linear-gradient(145deg,#E2C68E,#9C7A3A);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.logo img{width:100%;height:100%;border-radius:50%;object-fit:contain;display:block;background:#103F3C;padding:16px}
+.kicker{position:relative;font-family:Manrope,sans-serif;font-size:10px;font-weight:700;letter-spacing:.24em;color:var(--gold2)}
+h1{position:relative;font-size:clamp(28px,7.2vw,38px);line-height:1.3;margin:12px 0 8px;font-weight:800;color:#fff}
+.intro{position:relative;font-size:15px;line-height:1.9;color:#D9E2DE;margin:0 auto;max-width:420px}
+.intro b{color:var(--gold2)}
+.pills{position:relative;display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:16px}
+.pill{border:1px solid rgba(198,161,91,.5);border-radius:999px;padding:6px 12px;font-size:12px;color:#EADBB8;background:rgba(255,255,255,.04)}
+.content{padding:22px 20px 26px}
+.row{display:flex;align-items:center;gap:13px;padding:14px 15px;margin:10px 0;border-radius:16px;background:var(--ivory);border:1px solid var(--line);transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+.row:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(16,63,60,.12);border-color:#D6C29A}
+.row .ic{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--green);color:var(--gold2)}
+.row .ic svg{width:22px;height:22px}
+.tx{flex:1;min-width:0}.tx b{display:block;font-size:16px;font-weight:800;color:var(--green)}.tx small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.go{width:20px;height:20px;color:var(--gold);flex:none}
+.row.primary{background:var(--green);border-color:var(--green);box-shadow:0 12px 26px rgba(16,63,60,.25)}
+.row.primary .ic{background:var(--gold);color:var(--green)}.row.primary .tx b{color:#fff}.row.primary .tx small{color:#CFDAD6}.row.primary .go{color:var(--gold2)}
+.sec{margin-top:26px}
+.sec h2{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:800;color:var(--goldtx);margin:0 0 12px;letter-spacing:.02em}
+.sec h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+html[dir=rtl] .sec h2:after{background:linear-gradient(270deg,var(--line),transparent)}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}.tiles.two{grid-template-columns:repeat(2,1fr)}
+.tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:16px 8px 13px;border-radius:16px;background:var(--ivory);border:1px solid var(--line);transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(16,63,60,.12);border-color:#D6C29A}
+.tile .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--gold2);margin-bottom:7px;box-shadow:inset 0 0 0 2px rgba(198,161,91,.55)}
+.tile .ic svg{width:21px;height:21px}
+.tile b{font-family:Manrope,sans-serif;font-size:13.5px;font-weight:700;color:var(--green)}
+.tile small{font-family:Manrope,sans-serif;font-size:10.5px;color:var(--muted);direction:ltr;overflow-wrap:anywhere}
+.note{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.9;margin:24px 6px 0}
+.footer{text-align:center;color:#DCE5E1;font-size:12px;line-height:1.9;padding:18px 8px 0;font-family:Manrope,sans-serif;letter-spacing:.04em}
+.footer a{color:var(--gold2)}
+@media(max-width:400px){.content{padding:18px 14px 22px}.tiles{gap:8px}.tile{padding:14px 4px 11px}.tile small{font-size:9.5px}.logo{width:100px;height:100px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
 </style>
 </head>
@@ -56,26 +70,38 @@ h1{font-size:clamp(29px,7vw,40px);line-height:1.25;color:var(--green);margin:13p
 <main class="shell">
 <article class="card">
 <header class="top">
-<img class="logo" src="/assets/violeta-logo.png" alt="شعار VIOLETA SPACE">
-<div class="kicker">VIOLETA SPACE · INTERIOR DESIGN & EXECUTION</div>
+<div class="logo"><img src="/assets/violeta-intro-mark.png" alt="شعار VIOLETA SPACE" width="104" height="104"></div>
+<div class="kicker">VIOLETA SPACE · INTERIOR DESIGN &amp; EXECUTION</div>
 <h1>مساحتك… بتصميم يليق فيها.</h1>
 <p class="intro"><b>من الفكرة إلى التنفيذ.</b><br>تصميم داخلي 3D، مخططات تنفيذية، تشطيبات، ديكور وأثاث حسب احتياج مشروعك.</p>
 <div class="pills"><span class="pill">تصميم داخلي</span><span class="pill">تنفيذ وتشطيبات</span><span class="pill">أثاث وديكور</span></div>
 </header>
 <div class="content">
-<a class="cta primary" href="https://wa.me/966555275203?text=%D9%87%D9%84%D8%A7%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A%20%D9%85%D8%B9%20VIOLETA%20SPACE"><span>ابدأ مشروعك على واتساب<small>تواصل مباشر لمناقشة احتياجك</small></span><span class="arrow">↗</span></a>
-<a class="cta secondary gold" href="https://violetaksa.com/#projects"><span>استكشف التصاميم<small>شاهد نماذج من أعمال VIOLETA SPACE</small></span><span class="arrow">↗</span></a>
-<a class="cta secondary" href="https://violetaksa.com/"><span>الموقع الرسمي<small>تعرف على خدماتنا وطريقة العمل</small></span><span class="arrow">↗</span></a>
-<section class="section">
-<h2>تواصل معنا</h2>
-<div class="socials">
-<a class="social" href="https://www.instagram.com/violetaspace.ksa/" target="_blank" rel="noopener">Instagram<span>@violetaspace.ksa</span></a>
-<a class="social" href="https://www.tiktok.com/@violetaksa" target="_blank" rel="noopener">TikTok<span>@violetaksa</span></a>
-<a class="social" href="https://www.snapchat.com/@violetaspace" target="_blank" rel="noopener">Snapchat<span>@violetaspace</span></a>
+<a class="row primary" href="https://wa.me/966555275203?text=%D9%87%D9%84%D8%A7%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A%20%D9%85%D8%B9%20VIOLETA%20SPACE"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 18.1c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.1 8.1 0 1 1 12 20.1zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.6-.5-1-1.1-1.4-1.8-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1 1 .5 1.9 1.1 2.7 1.1 1.6 2.5 2.9 4.2 3.7.6.3 1.4.5 2.1.6.8.1 1.6-.4 1.9-1.1.2-.4.2-.9.1-1.3 0-.1-.3-.2-.5-.3z"/></svg></span><span class="tx"><b>ابدأ مشروعك على واتساب</b><small>تواصل مباشر لمناقشة احتياجك</small></span><svg class="go" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+<a class="row " href="https://violetaksa.com/#projects"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></span><span class="tx"><b>استكشف التصاميم</b><small>شاهد نماذج من أعمال VIOLETA SPACE</small></span><svg class="go" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+<a class="row " href="https://violetaksa.com/"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span><span class="tx"><b>الموقع الرسمي</b><small>تعرف على خدماتنا وطريقة العمل</small></span><svg class="go" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+<section class="sec">
+<h2>تابعنا</h2>
+<div class="tiles">
+<a class="tile" href="https://www.instagram.com/violetaspace.ksa/" target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" fill="currentColor" r="1.1" stroke="none"></circle></svg></span><b>Instagram</b><small dir="ltr">@violetaspace.ksa</small></a>
+<a class="tile" href="https://www.tiktok.com/@violetaksa" target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M14.5 2h2.7c.2 1.6 1.1 3 2.4 3.9 1 .7 2.1 1.1 3.4 1.1v2.8c-1.7 0-3.3-.5-4.7-1.4v6.9c0 3.6-2.9 6.5-6.6 6.5S5.1 18.9 5.1 15.3c0-3.5 2.8-6.4 6.3-6.5v2.9c-1.9.2-3.4 1.8-3.4 3.7 0 2.1 1.7 3.7 3.7 3.7s3.7-1.7 3.7-3.7V2z"></path></svg></span><b>TikTok</b><small dir="ltr">@violetaksa</small></a>
+<a class="tile" href="https://www.snapchat.com/@violetaspace" target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.3c2.6 0 4.4 2 4.5 4.4l.05 1.9c.02.4.05.5.5.6.5.1 1.4-.3 1.8-.3.4 0 .9.2.9.7 0 .5-.7.8-1.3 1-.3.1-.6.3-.6.5 0 .5.9 2.3 3 2.7.3.05.5.3.4.6-.2.7-1.5 1-2.3 1.1-.15.5-.3 1-.5 1.1-.3.15-1 0-1.6-.1-.5-.1-1-.2-1.4-.1-.5.1-1 .5-1.5.9-.6.5-1.3 1-2.05 1s-1.4-.5-2.05-1c-.5-.4-1-.8-1.5-.9-.4-.1-.9 0-1.4.1-.6.1-1.3.25-1.6.1-.2-.1-.35-.6-.5-1.1-.8-.1-2.1-.4-2.3-1.1-.1-.3.1-.55.4-.6 2.1-.4 3-2.2 3-2.7 0-.2-.3-.4-.6-.5-.6-.2-1.3-.5-1.3-1 0-.5.5-.7.9-.7.4 0 1.3.4 1.8.3.45-.1.48-.2.5-.6l.05-1.9c.1-2.4 1.9-4.4 4.5-4.4z"></path></svg></span><b>Snapchat</b><small dir="ltr">@violetaspace</small></a>
 </div>
-<a class="cta secondary" href="https://wa.me/966555275203?text=%D9%87%D9%84%D8%A7%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A%20%D9%85%D8%B9%20VIOLETA%20SPACE"><span>واتساب VIOLETA SPACE<small>+966 55 527 5203</small></span><span class="arrow">↗</span></a>
-<a class="cta secondary" href="mailto:info@violetaksa.com"><span>البريد الإلكتروني<small>info@violetaksa.com</small></span><span class="arrow">↗</span></a>
-<a class="cta secondary" href="https://www.google.com/maps/search/?api=1&query=21.3033772%2C40.4303500"><span>موقع المكتب على الخريطة<small>Taif · Saudi Arabia</small></span><span class="arrow">↗</span></a>
+</section>
+<section class="sec">
+<h2>شاهد أعمالنا</h2>
+<div class="tiles two">
+<a class="tile" href="https://www.youtube.com/@violetaspaceksa" target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2c-.2-.9-.9-1.6-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4c-.9.2-1.6.9-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8c.2.9.9 1.6 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15.2V8.8l5.4 3.2L10 15.2z"></path></svg></span><b>YouTube</b><small dir="ltr">@violetaspaceksa</small></a>
+<a class="tile" href="https://www.behance.net/violetaspaceksa" target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 6.5h5.4c2 0 3.3 1 3.3 2.7 0 1.1-.6 1.9-1.5 2.3 1.3.3 2.1 1.3 2.1 2.7 0 2-1.6 3.3-3.8 3.3H2v-11zm2.3 1.9v2.6h2.7c.8 0 1.3-.5 1.3-1.3s-.5-1.3-1.3-1.3H4.3zm0 4.4v2.8h2.9c.9 0 1.5-.5 1.5-1.4 0-.9-.6-1.4-1.5-1.4H4.3zM17.6 9.8c2.4 0 3.8 1.7 3.8 4.2 0 .3 0 .5-.1.8h-5.6c.1 1.1.8 1.8 1.9 1.8.7 0 1.2-.3 1.5-.8h2.2c-.5 1.6-1.9 2.7-3.8 2.7-2.4 0-4-1.7-4-4.3 0-2.7 1.7-4.4 4.1-4.4zm1.6 3.4c-.1-1-.7-1.7-1.6-1.7-.9 0-1.6.6-1.8 1.7h3.4zM15.3 7.2h4.6v1.3h-4.6z"></path></svg></span><b>Behance</b><small dir="ltr">violetaspaceksa</small></a>
+<a class="tile" href="https://www.pinterest.com/violetaspaceksa" target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5.1s-.3-.6-.3-1.5c0-1.4.8-2.5 1.8-2.5.9 0 1.3.7 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.9 0-2.6-1.8-4.4-4.5-4.4-3 0-4.8 2.3-4.8 4.6 0 .9.4 1.9.8 2.4.1.1.1.2.1.3l-.3 1.2c0 .2-.2.3-.4.2-1.4-.6-2.2-2.6-2.2-4.2 0-3.4 2.5-6.6 7.2-6.6 3.8 0 6.7 2.7 6.7 6.3 0 3.7-2.4 6.8-5.6 6.8-1.1 0-2.2-.6-2.5-1.3l-.7 2.6c-.2.9-.9 2.1-1.3 2.9A10 10 0 1 0 12 2z"></path></svg></span><b>Pinterest</b><small dir="ltr">violetaspaceksa</small></a>
+<a class="tile" href="https://www.linkedin.com/company/violetaspaceksa" target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9.5 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.02-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21h-4z"></path></svg></span><b>LinkedIn</b><small dir="ltr">VIOLETA SPACE</small></a>
+</div>
+</section>
+<section class="sec">
+<h2>تواصل معنا</h2>
+<a class="row " href="https://wa.me/966555275203?text=%D9%87%D9%84%D8%A7%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A%20%D9%85%D8%B9%20VIOLETA%20SPACE"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 18.1c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.1 8.1 0 1 1 12 20.1zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.6-.5-1-1.1-1.4-1.8-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1 1 .5 1.9 1.1 2.7 1.1 1.6 2.5 2.9 4.2 3.7.6.3 1.4.5 2.1.6.8.1 1.6-.4 1.9-1.1.2-.4.2-.9.1-1.3 0-.1-.3-.2-.5-.3z"/></svg></span><span class="tx"><b>واتساب VIOLETA SPACE</b><small><span dir="ltr">+966 55 527 5203</span></small></span><svg class="go" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+<a class="row " href="mailto:info@violetaksa.com"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><span class="tx"><b>البريد الإلكتروني</b><small><span dir="ltr">info@violetaksa.com</span></small></span><svg class="go" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+<a class="row " href="https://www.google.com/maps/search/?api=1&amp;query=21.3033772%2C40.4303500" target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="tx"><b>موقع المكتب على الخريطة</b><small>الطائف سكوير · الطائف</small></span><svg class="go" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
 </section>
 <p class="note">نخدم المشاريع السكنية والتجارية في الطائف ومكة وجدة، حسب نطاق المشروع.</p>
 </div>
