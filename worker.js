@@ -216,7 +216,11 @@ async function signHubPayload(secret, timestamp, body) {
 
 async function sendLeadToHub(env, lead) {
   const secret = String(env.VIOLETA_INGEST_SHARED_SECRET || "");
-  if (secret.length < 32) return; // not configured yet: do nothing
+  if (secret.length < 32) {
+    // Not configured (or too short): skip, but say so in the logs instead of failing silently.
+    console.warn("Hub lead sync: skipped,", secret ? "secret shorter than 32 chars" : "secret missing");
+    return;
+  }
   const body = JSON.stringify({
     id: lead.id,
     name: lead.name,
