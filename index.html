@@ -18,7 +18,8 @@
 <link as="image" fetchpriority="high" href="/.netlify/images?url=/assets/violeta-intro-mark.png&amp;w=480&amp;fm=webp&amp;q=78" rel="preload"/>
 <link as="font" crossorigin="" href="assets/fonts/tajawal-500.ttf" rel="preload" type="font/ttf"/>
 
-<script>try{if(sessionStorage.getItem("violeta_intro_seen"))document.documentElement.classList.add("intro-skip")}catch(e){}</script>
+<script>/* Skip the intro for visitors from the links page and for in-app browsers (e.g. TikTok) that force the video fullscreen */
+window.violetaNoIntro=(function(){try{var u=navigator.userAgent||"",q=new URLSearchParams(location.search);return q.get("src")==="links"||/musical_ly|BytedanceWebview|TikTok|trill/i.test(u)||(/iPhone|iPad|iPod/.test(u)&&/AppleWebKit/.test(u)&&!/Safari\//.test(u)&&!/Instagram|FBAN|FBAV|Snapchat|CriOS|FxiOS|EdgiOS/i.test(u))}catch(e){return false}})();try{if(sessionStorage.getItem("violeta_intro_seen")||window.violetaNoIntro)document.documentElement.classList.add("intro-skip")}catch(e){}</script>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
 <title>تصميم داخلي وتنفيذ ديكور وأثاث | الطائف ومكة وجدة | VIOLETA SPACE</title>
 <meta content="VIOLETA SPACE تقدم خدمات التصميم الداخلي 3D، المخططات التنفيذية، تنفيذ الديكور، التشطيبات والأثاث حسب الطلب للمشاريع السكنية والتجارية في الطائف ومكة وجدة." name="description"/>
@@ -488,10 +489,12 @@ gate.addEventListener('click',()=>{if(started||closing)return;started=true;gate.
  guard=setTimeout(close,((v.duration>0&&isFinite(v.duration)?v.duration:6)+4)*1000)});
 v.addEventListener('playing',()=>{document.documentElement.classList.add('intro-hero-ready');clearTimeout(startGuard)});
 v.addEventListener('ended',close);v.addEventListener('error',close);
+/* Safety net: if a browser forces the intro video into the native fullscreen player, exit it and open the site */
+v.addEventListener('webkitbeginfullscreen',()=>{try{v.webkitExitFullscreen()}catch{}close()});
 // Production: no staging-only replay control.
 document.addEventListener('keydown',e=>{if(box.hidden||closing)return;if(e.key==='Escape')close();else if(e.key==='Tab')e.preventDefault()});
 let seen=false;try{seen=!!sessionStorage.getItem('violeta_intro_seen')}catch{}
-if(seen){box.hidden=true;inert(false)}else{if(!window.matchMedia('(max-width: 767px)').matches){v.preload='metadata';v.load()}inert(true);if(v.error)close()}
+if(seen||window.violetaNoIntro){box.hidden=true;inert(false);document.documentElement.classList.add('intro-hero-ready');try{if(new URLSearchParams(location.search).get('src')==='links')history.replaceState(null,'',location.pathname+location.hash)}catch{}}else{if(!window.matchMedia('(max-width: 767px)').matches){v.preload='metadata';v.load()}inert(true);if(v.error)close()}
 })();
 </script>
 <script>
