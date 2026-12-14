@@ -199,7 +199,60 @@ async function sendLeadEmail(env, lead) {
   return result;
 }
 
-async function handleLead(request, env, origin) {
+// Sends each website lead to VIOLETA Hub (hub.violetaksa.com) in the background.
+// Fail-safe: never blocks saving to D1 or the email. Signed with HMAC-SHA256 so only
+// this Worker can create leads in the Hub. The receiver ignores duplicates by lead id.
+const HUB_LEADS_ENDPOINT =
+  "https://fppuzdwnfkrcpsalwocr.supabase.co/functions/v1/violeta-website-leads";
+
+async function signHubPayload(secret, timestamp, body) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    "raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, enc.encode(`${timestamp}.${body}`));
+  return [...new Uint8Array(sig)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function sendLeadToHub(env, lead) {
+  const secret = String(env.VIOLETA_INGEST_SHARED_SECRET || "");
+  if (secret.length < 32) return; // not configured yet: do nothing
+  const body = JSON.stringify({
+    id: lead.id,
+    name: lead.name,
+    mobile: lead.mobile,
+    project_type: lead.project_type,
+    service: lead.service,
+    spaces: lead.spaces,
+    region: lead.region,
+    budget: lead.budget,
+    notes: lead.notes,
+    language: lead.language
+  });
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const timestamp = String(Math.floor(Date.now() / 1000));
+      const response = await fetch(HUB_LEADS_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-violeta-sent-at": timestamp,
+          "x-violeta-signature": await signHubPayload(secret, timestamp, body)
+        },
+        body,
+        signal: AbortSignal.timeout(6000)
+      });
+      if (response.ok) return;
+      console.error("Hub lead sync: response", response.status, "attempt", attempt);
+      if ([400, 401, 413, 415].includes(response.status)) return; // retrying won't help
+    } catch (error) {
+      console.error("Hub lead sync: network error", attempt, String(error?.name || error));
+    }
+    if (attempt < 3) await new Promise(r => setTimeout(r, attempt * 900));
+  }
+}
+
+async function handleLead(request, env, origin, ctx) {
   if (
     origin &&
     !ALLOWED_ORIGINS.has(origin)
@@ -312,6 +365,10 @@ async function handleLead(request, env, origin) {
         lead.idempotency_key
       )
       .run();
+
+    if (ctx?.waitUntil) {
+      ctx.waitUntil(sendLeadToHub(env, lead));
+    }
 
     let emailSent = false;
 
@@ -976,7 +1033,7 @@ async function sendDailyReport(env) {
 
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     const origin =
@@ -1005,7 +1062,8 @@ export default {
         return handleLead(
           request,
           env,
-          origin
+          origin,
+          ctx
         );
       }
 
