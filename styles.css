@@ -313,6 +313,7 @@ html.intro-gated:not(.intro-skip):not(.intro-hero-ready) .hero-slides{display:no
 .drag-gallery .project-shot,.drag-gallery .project-shot:nth-child(even){flex:0 0 min(560px,80vw);width:min(560px,80vw);aspect-ratio:1/1;scroll-snap-align:center;background:#e4ddcf}
 /* The photo is wider than its frame; drag-gallery.js slides it gently inside. */
 .drag-gallery .project-shot img,.drag-gallery .project-shot:hover img{position:absolute;top:0;left:-14%;width:128%;max-width:none;height:100%;transition:none;transform:none;-webkit-user-drag:none}
+.drag-gallery .project-shot figcaption b{color:#F5F1E8;font-weight:700}
 .drag-gallery.is-draggable{cursor:grab;-webkit-user-select:none;user-select:none}
 .drag-gallery.is-dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
 .project-nav{width:min(1240px,90%);margin:28px auto 0;display:flex;align-items:center;gap:28px}
@@ -327,8 +328,8 @@ html.intro-gated:not(.intro-skip):not(.intro-hero-ready) .hero-slides{display:no
 @media(hover:hover){.project-arrows button:not(:disabled):hover{background:var(--teal);color:var(--ivory)}}
 html[lang="en"] .project-arrows svg{transform:scaleX(-1)}
 @media(max-width:640px){
-  .drag-gallery{gap:14px}
-  .project-nav{margin-top:20px;gap:16px;flex-wrap:wrap}
+  .drag-gallery{gap:14px;padding-inline:6vw}
+  .project-nav{width:88%;margin-top:20px;gap:16px;flex-wrap:wrap}
   .project-nav p{flex:1 1 auto;font-size:15px}
   .project-progress{order:3;flex:1 0 100%}
 }
