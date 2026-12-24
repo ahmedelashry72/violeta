@@ -71,8 +71,10 @@
       glide = 0;
     };
     if (calm.matches || Math.abs(distance) < 1) return finish();
-    const time = Math.min(900, 420 + Math.abs(distance) * .5), start = performance.now();
+    const time = Math.min(900, 420 + Math.abs(distance) * .5);
+    let start = null; // taken from the first frame, so the glide never begins backwards
     const frame = now => {
+      start ??= now;
       const t = Math.min(1, (now - start) / time);
       if (t === 1) return finish();
       strip.scrollLeft = (from + distance * (1 - Math.pow(1 - t, 4))) * dir;
