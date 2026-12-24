@@ -304,3 +304,32 @@ html.intro-gated:not(.intro-skip):not(.intro-hero-ready) .hero-slides{display:no
 .contact-links>a span svg{color:var(--gold-text,#8e6c2e)}
 .contact-links .office-location{grid-column:1/-1;margin-top:8px}
 @media(max-width:640px){.contact-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.contact-links>a:first-child{grid-column:1/-1}.contact-links>a{padding:12px}.contact-links>a b{font-size:12.5px}}
+
+/* Selected designs: calm drag gallery. Swipe is the browser's own scrolling, so vertical page scroll keeps working.
+   Scoped to .drag-gallery: the city pages keep their current strip. */
+.drag-gallery{gap:20px;padding:0 max(5vw,calc((100vw - 1240px)/2));overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.drag-gallery:focus{outline:0}
+.drag-gallery:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+.drag-gallery .project-shot,.drag-gallery .project-shot:nth-child(even){flex:0 0 min(560px,80vw);width:min(560px,80vw);aspect-ratio:1/1;scroll-snap-align:center;background:#e4ddcf}
+/* The photo is wider than its frame; drag-gallery.js slides it gently inside. */
+.drag-gallery .project-shot img,.drag-gallery .project-shot:hover img{position:absolute;top:0;left:-14%;width:128%;max-width:none;height:100%;transition:none;transform:none;-webkit-user-drag:none}
+.drag-gallery .project-shot figcaption b{color:#F5F1E8;font-weight:700}
+.drag-gallery.is-draggable{cursor:grab;-webkit-user-select:none;user-select:none}
+.drag-gallery.is-dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.project-nav{width:min(1240px,90%);margin:28px auto 0;display:flex;align-items:center;gap:28px}
+.project-nav[hidden]{display:none}
+.project-nav p{margin:0;font-size:16px;line-height:1.6;color:var(--muted);flex:none}
+.project-progress{flex:1;height:1px;background:var(--line);position:relative}
+.project-progress i{position:absolute;top:-1px;inset-inline-start:0;height:3px;width:20%;background:var(--gold)}
+.project-arrows{display:flex;gap:10px;flex:none}
+.project-arrows button{width:46px;height:46px;border:1px solid var(--teal);border-radius:2px;background:transparent;color:var(--teal);display:grid;place-items:center;padding:0;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.project-arrows button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.project-arrows button:disabled{opacity:.3;cursor:default}
+@media(hover:hover){.project-arrows button:not(:disabled):hover{background:var(--teal);color:var(--ivory)}}
+html[lang="en"] .project-arrows svg{transform:scaleX(-1)}
+@media(max-width:640px){
+  .drag-gallery{gap:14px;padding-inline:6vw}
+  .project-nav{width:88%;margin-top:20px;gap:16px;flex-wrap:wrap}
+  .project-nav p{flex:1 1 auto;font-size:15px}
+  .project-progress{order:3;flex:1 0 100%}
+}
