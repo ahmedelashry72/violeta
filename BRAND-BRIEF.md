@@ -3,9 +3,17 @@
 ## Positioning
 VIOLETA is an independent interior design, custom furniture and execution brand in Saudi Arabia. Do not describe it as a registered company unless its legal status changes.
 
-## Core promise
-**Arabic:** عندك مساحة؟ خلّنا نصمّمها لك ونوريك وش ممكن تصير.
-**English:** Got a space? Let us design it and show you what it can become.
+## Slogan
+**Arabic:** نرسم مساحتك ونصنعها
+**English:** Your Space, Designed & Crafted
+
+## Vision
+**Arabic:** أن نكون علامة رائدة في صناعة المساحات المتكاملة في المملكة العربية السعودية، ومرجعًا للتميز في التصميم الداخلي والأثاث والتنفيذ.
+**English:** To become a leading brand in integrated spaces across Saudi Arabia, recognized for excellence in interior design, furniture, and fit-out.
+
+## Mission
+**Arabic:** نحوّل رؤى عملائنا إلى مساحات متكاملة تجمع الجمال والوظيفة، من خلال التصميم المدروس والأثاث والتنفيذ المتقن، مع الالتزام بالجودة والشفافية من الفكرة إلى التسليم.
+**English:** We bring our clients’ visions to life through integrated spaces that balance beauty and functionality, combining thoughtful design, furniture, and expert fit-out with a commitment to quality and transparency from concept to handover.
 
 ## Services
 - تصميم داخلي 3D
